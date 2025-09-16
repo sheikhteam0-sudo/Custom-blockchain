@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  frontend:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - BACKEND_URL=http://backend:3001
+    depends_on:
+      - backend
+    networks:
+      - rim-chain-network
+
+  backend:
+    build: ./server
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+    volumes:
+      - ./server/data:/app/data
+    networks:
+      - rim-chain-network
+
+networks:
+  rim-chain-network:
+    driver: bridge
+
+
